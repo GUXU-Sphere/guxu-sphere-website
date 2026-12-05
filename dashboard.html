@@ -51,21 +51,23 @@
     </div>
   </header>
 
-  <main id="contenido-principal">
+  <main id="contenido-principal" hidden>
     <section class="section">
       <div class="container">
         <div class="dashboard-shell">
           <div class="dashboard-header">
             <div>
               <span class="section-tag">Portal Activo</span>
-              <h1 id="client-welcome">Reumatología Huánuco</h1>
+              <h1 id="client-welcome">Cargando portal...</h1>
               <p>Selecciona una herramienta para gestionar tus entregables y recursos digitales.</p>
             </div>
           </div>
 
           <div class="dashboard-actions-grid" role="group" aria-label="Herramientas del cliente">
             <a
-              href="https://script.google.com/macros/s/AKfycbyPToeU07Y1VBsuDhyjcWXBnA1TXiTeRP--4GG523cEFUH6xlU9AFLRfYr7RRHiVlUM/exec"
+              id="tool-approval"
+              data-tool="approval"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="dashboard-tile tile-cyan"
@@ -82,7 +84,9 @@
             </a>
 
             <a
-              href="https://docs.google.com/spreadsheets/d/1Lh4SJ1H2B76E1FBbc5IY2k6V-98AVBkfQAl38aG2vCI/edit?usp=sharing"
+              id="tool-matrix"
+              data-tool="matrix"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="dashboard-tile tile-gold"
@@ -99,7 +103,9 @@
             </a>
 
             <a
-              href="https://drive.google.com/drive/folders/19xNyJ_awd4Ib_pae28qQeoxdLkMOk7Jf?usp=share_link"
+              id="tool-drive"
+              data-tool="drive"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="dashboard-tile tile-coral"

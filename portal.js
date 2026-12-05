@@ -1,60 +1,137 @@
-const DEMO_CREDENTIALS = {
-  username: "Reumatología Huánuco",
-  password: "12345"
-};
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const SESSION_KEY = "guxu_client_session";
+const SUPABASE_URL = "https://khjldgywdomxaifounzn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_HImdC48tSnVMmK-7ZTDyrg_kW2MpThA";
 
-function initLoginPage() {
-  const form = document.getElementById("portal-login-form");
-  if (!form) return;
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  if (sessionStorage.getItem(SESSION_KEY) === DEMO_CREDENTIALS.username) {
-    window.location.replace("dashboard.html");
-    return;
+function getRedirectUrl(page) {
+  return new URL(page, window.location.href).href;
+}
+
+async function initLoginPage() {
+  const loginBtn = document.getElementById("google-login-btn");
+  if (!loginBtn) return;
+
+  const errorBox = document.getElementById("login-error");
+  const urlParams = new URLSearchParams(window.location.search);
+
+  if (urlParams.get("error") === "unauthorized" && errorBox) {
+    errorBox.hidden = false;
+    errorBox.textContent =
+      "Tu cuenta de Google no tiene un portal de cliente asignado. Contáctanos para habilitar tu acceso.";
   }
 
-  const usernameInput = document.getElementById("username");
-  const passwordInput = document.getElementById("password");
-  const errorBox = document.getElementById("login-error");
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      const { data: portal, error } = await supabase
+        .from("client_portals")
+        .select("client_name, approval_url, matrix_url, drive_url")
+        .maybeSingle();
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+      if (portal && !error) {
+        window.location.replace("dashboard.html");
+        return;
+      }
 
-    const userValue = String(usernameInput?.value || "").trim();
-    const passValue = String(passwordInput?.value || "");
-
-    if (userValue === DEMO_CREDENTIALS.username && passValue === DEMO_CREDENTIALS.password) {
-      sessionStorage.setItem(SESSION_KEY, userValue);
-      window.location.href = "dashboard.html";
-      return;
+      if (errorBox) {
+        errorBox.hidden = false;
+        errorBox.textContent =
+          "Tu cuenta de Google no tiene un portal de cliente asignado. Contáctanos para habilitar tu acceso.";
+      }
     }
+  } catch (err) {
+    console.error("Error al verificar sesión en portal:", err);
+  }
 
-    if (errorBox) {
-      errorBox.hidden = false;
-      errorBox.textContent = "Usuario o contraseña incorrectos. Verifica las credenciales de prueba.";
+  loginBtn.addEventListener("click", async () => {
+    try {
+      loginBtn.setAttribute("disabled", "true");
+      const redirectTo = getRedirectUrl("dashboard.html");
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo }
+      });
+      if (error) {
+        throw error;
+      }
+    } catch (err) {
+      console.error("Error al iniciar sesión con Google:", err);
+      if (errorBox) {
+        errorBox.hidden = false;
+        errorBox.textContent =
+          err.message || "Error al conectar con Google. Por favor, intenta nuevamente.";
+      }
+      loginBtn.removeAttribute("disabled");
     }
-    passwordInput?.focus();
   });
 }
 
-function initDashboardPage() {
+async function initDashboardPage() {
   const welcomeEl = document.getElementById("client-welcome");
   if (!welcomeEl) return;
 
-  const activeUser = sessionStorage.getItem(SESSION_KEY);
-  if (!activeUser) {
-    window.location.replace("portal.html");
-    return;
-  }
-
-  welcomeEl.textContent = activeUser;
-
+  const mainContent = document.getElementById("contenido-principal");
   const logoutBtn = document.getElementById("logout-btn");
-  logoutBtn?.addEventListener("click", () => {
-    sessionStorage.removeItem(SESSION_KEY);
-    window.location.href = "portal.html";
+
+  logoutBtn?.addEventListener("click", async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch (err) {
+      console.error("Error al cerrar sesión:", err);
+    } finally {
+      window.location.href = "portal.html";
+    }
   });
+
+  try {
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      window.location.replace("portal.html");
+      return;
+    }
+
+    const { data: portalData, error: portalError } = await supabase
+      .from("client_portals")
+      .select("client_name, approval_url, matrix_url, drive_url")
+      .maybeSingle();
+
+    if (portalError || !portalData) {
+      console.warn("Sin registro de cliente asignado para el usuario:", portalError);
+      await supabase.auth.signOut();
+      window.location.replace("portal.html?error=unauthorized");
+      return;
+    }
+
+    welcomeEl.textContent = portalData.client_name || "Cliente GUXU Sphere";
+
+    const approvalLink = document.querySelector('[data-tool="approval"]');
+    if (approvalLink && portalData.approval_url) {
+      approvalLink.href = portalData.approval_url;
+    }
+
+    const matrixLink = document.querySelector('[data-tool="matrix"]');
+    if (matrixLink && portalData.matrix_url) {
+      matrixLink.href = portalData.matrix_url;
+    }
+
+    const driveLink = document.querySelector('[data-tool="drive"]');
+    if (driveLink && portalData.drive_url) {
+      driveLink.href = portalData.drive_url;
+    }
+
+    if (mainContent) {
+      mainContent.hidden = false;
+    }
+  } catch (err) {
+    console.error("Error al validar acceso al dashboard:", err);
+    try {
+      await supabase.auth.signOut();
+    } catch (_) {}
+    window.location.replace("portal.html?error=unauthorized");
+  }
 }
 
 initLoginPage();

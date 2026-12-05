@@ -19,10 +19,16 @@ Static multi-page website for **GUXU Sphere** (vanilla HTML, CSS, and ES modules
 
 ## Conventions & Quirks
 
-- **Shared `portal.js` routing**: `portal.js` runs on both `portal.html` and `dashboard.html`, branching on DOM element presence (`#portal-login-form` vs. `#client-welcome`). Keep those IDs intact or update both HTML and JS together.
-- **Client-side demo auth**: `portal.js` checks hardcoded `DEMO_CREDENTIALS` (`Reumatología Huánuco` / `12345`) and stores the active user in `sessionStorage` under `guxu_client_session`. `dashboard.html` redirects to `portal.html` if unset; `portal.html` redirects to `dashboard.html` if already set.
-- **No backend integrations**:
-  - `#contact-form` in `index.html` (`initContactForm` in `app.js`) validates inputs and renders a local confirmation message without sending network requests.
-  - Dashboard tiles in `dashboard.html` link to external tools (Content Approval Dashboard, Content Matrix, and Drive folder) in new tabs.
+- **Shared `portal.js` routing & Supabase Auth**:
+  - `portal.js` runs on both `portal.html` and `dashboard.html`, branching on DOM element presence (`#google-login-btn` vs. `#client-welcome`).
+  - Autenticación real mediante **Supabase Auth con Google OAuth** (`@supabase/supabase-js` importado vía ESM desde `https://esm.sh/@supabase/supabase-js@2`).
+  - Al iniciar sesión con `#google-login-btn`, se ejecuta `supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } })`, donde `redirectTo` se construye dinámicamente con `new URL('dashboard.html', window.location.href).href` para compatibilidad con localhost y subrutas en GitHub Pages.
+  - En `dashboard.html`, el contenido principal permanece oculto (`#contenido-principal[hidden]`) mientras se valida la sesión con `supabase.auth.getUser()`. Si no hay usuario activo, redirige a `portal.html`.
+  - Con sesión activa, consulta la tabla `client_portals` (`select client_name, approval_url, matrix_url, drive_url`) protegida mediante Row Level Security (RLS) en Supabase para vincular el UID/email autenticado con su portal respectivo.
+  - Si la consulta a `client_portals` no devuelve datos (o falla), se ejecuta `supabase.auth.signOut()` y se redirige a `portal.html?error=unauthorized`, mostrando el mensaje de acceso no asignado.
+  - Si devuelve datos, se muestra `#contenido-principal`, se inyecta el nombre del cliente en `#client-welcome` y se asignan dinámicamente las URLs a las tarjetas (`[data-tool="approval"]`, `[data-tool="matrix"]`, `[data-tool="drive"]`).
+  - `#logout-btn` ejecuta `supabase.auth.signOut()` y redirige a `portal.html`.
+- **No backend integrations en landing pública**:
+  - `#contact-form` en `index.html` (`initContactForm` en `app.js`) valida entradas y renderiza un mensaje de confirmación local sin enviar solicitudes de red.
 - **CSS Cascade Layers**: `styles.css` declares `@layer reset, tokens, base, layout, components, utilities;`. Place new rules inside the appropriate `@layer` block; unlayered rules will override layered ones.
 - **Language & Theme**: All user-facing copy is in Spanish (`lang="es"`). Dark-mode only (`color-scheme: dark`, `--bg-base: #06070b`).
