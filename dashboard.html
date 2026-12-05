@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#06070b" />
+  <title>Espacio del Cliente — GUXU Sphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="portal-page">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow glow-cyan"></div>
+    <div class="ambient-glow glow-gold"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="GUXU Sphere - Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" stroke="url(#brand-grad)" stroke-width="1.75" />
+            <circle cx="18" cy="18" r="6.5" stroke="#F4F6FB" stroke-width="1.75" />
+            <circle cx="18" cy="18" r="2.2" fill="#22D3EE" />
+            <path d="M18 5.5V11.5M18 24.5V30.5M5.5 18H11.5M24.5 18H30.5" stroke="url(#brand-grad)" stroke-width="1.5" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="brand-grad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22D3EE" />
+                <stop offset="0.52" stop-color="#EAB308" />
+                <stop offset="1" stop-color="#FB7185" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>GUXU</strong><span>SPHERE</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">Ir al sitio</a>
+        <button type="button" class="btn btn-primary btn-sm" id="logout-btn">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="section">
+      <div class="container">
+        <div class="dashboard-shell">
+          <div class="dashboard-header">
+            <div>
+              <span class="section-tag">Portal Activo</span>
+              <h1 id="client-welcome">Reumatología Huánuco</h1>
+              <p>Selecciona una herramienta para gestionar tus entregables y recursos digitales.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-actions-grid" role="group" aria-label="Herramientas del cliente">
+            <a
+              href="https://script.google.com/macros/s/AKfycbyPToeU07Y1VBsuDhyjcWXBnA1TXiTeRP--4GG523cEFUH6xlU9AFLRfYr7RRHiVlUM/exec"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="dashboard-tile tile-cyan"
+            >
+              <div class="tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+              </div>
+              <h2>Dashboard de Aprobación de Contenido</h2>
+              <p>Revisa piezas audiovisuales, aprueba publicaciones y deja comentarios directos al equipo creativo.</p>
+              <span class="tile-status">Disponible · Abrir ↗</span>
+            </a>
+
+            <a
+              href="https://docs.google.com/spreadsheets/d/1Lh4SJ1H2B76E1FBbc5IY2k6V-98AVBkfQAl38aG2vCI/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="dashboard-tile tile-gold"
+            >
+              <div class="tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M3 10H21M9 10V20M15 10V20" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+              </div>
+              <h2>Matriz de Contenido</h2>
+              <p>Calendario editorial, pilares temáticos, guiones y programación omnicanal por plataforma.</p>
+              <span class="tile-status">Disponible · Abrir ↗</span>
+            </a>
+
+            <a
+              href="https://drive.google.com/drive/folders/19xNyJ_awd4Ib_pae28qQeoxdLkMOk7Jf?usp=share_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="dashboard-tile tile-coral"
+            >
+              <div class="tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 7C3 5.89543 3.89543 5 5 5H9.5L11.5 7H19C20.1046 7 21 7.89543 21 9V17C21 18.1046 20.1046 19 19 19H5C3.89543 19 3 18.1046 3 17V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h2>Otros (Drive)</h2>
+              <p>Repositorio central de activos de marca, material bruto, manuales y entregables descargables.</p>
+              <span class="tile-status">Disponible · Abrir ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="portal.js" type="module"></script>
+</body>
+</html>
