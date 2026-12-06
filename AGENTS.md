@@ -13,6 +13,7 @@ Static multi-page website for **GUXU Sphere** (vanilla HTML, CSS, and ES modules
 ## Architecture & Entrypoints
 
 - `index.html` + `app.js`: Public landing page (interactive command console tabs, solution blueprint configurator, case study filter & `<dialog>` modal, scroll reveal, background neural canvas, and contact form).
+- `privacidad.html`: Public Privacy Policy page (Política de Privacidad) specifically tailored for Google OAuth verification compliance and Google API Services User Data Policy, detailing data usage limitations, TLS encryption, Supabase RLS isolation, Google user rights, and contact information.
 - `portal.html` + `portal.js`: Client login page.
 - `dashboard.html` + `portal.js`: Client workspace page.
 - `styles.css`: Shared stylesheet for all three pages.
