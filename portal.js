@@ -51,7 +51,10 @@ async function initLoginPage() {
       const redirectTo = getRedirectUrl("dashboard.html");
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo }
+        options: {
+          redirectTo,
+          queryParams: { prompt: "select_account" }
+        }
       });
       if (error) {
         throw error;
