@@ -11,10 +11,9 @@
 }
 
 :root {
-    --bg-base: #06070b;
     --color-bg: var(--bg-base);
-    --color-txt: #f4f6fb;
-    --color-sec1: #0e121a;
+    --color-txt: var(--text-primary);
+    --color-sec1: var(--bg-surface);
 
     --font-h: "Space Grotesk", sans-serif;
     --font-p: "Plus Jakarta Sans", sans-serif;
@@ -58,7 +57,7 @@ p {
 .sidebar {
     background-color: var(--color-sec1);
     padding: 2rem;
-    border-right: 1px solid #333;
+    border-right: 1px solid var(--border-subtle);
 }
 
 .brand {
@@ -73,14 +72,14 @@ p {
     align-items: center;
     font-size: 0.82rem;
     font-family: var(--font-p);
-    color: #a1a1aa;
+    color: var(--text-secondary);
     text-decoration: none;
     margin-bottom: 2rem;
     transition: color 0.2s ease;
 }
 
 .brand-back-link:hover {
-    color: #22d3ee;
+    color: var(--accent-primary);
 }
 
 .logo-svg {
@@ -103,12 +102,12 @@ label {
     display: block;
     font-size: 0.9rem;
     margin-bottom: 0.5rem;
-    color: #a1a1aa
+    color: var(--text-secondary);
 }
 
 .input-wrapper {
-    background-color: #1a1d23;
-    border: 1px solid #3f3f46;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
     border-radius: 8px;
     padding: 10px 15px;
     display: flex;
@@ -117,11 +116,11 @@ label {
 }
 
 .input-wrapper:focus-within {
-    border-color: #2563eb;
+    border-color: var(--accent-primary);
 }
 
 .input-wrapper span {
-    color: #71717a;
+    color: var(--text-muted);
     font-weight: bold;
     margin-right: 10px;
 }
@@ -129,11 +128,11 @@ label {
 .input-wrapper input {
     background: transparent;
     border: none;
-    color: white;
+    color: var(--text-primary);
     width: 100%;
     font-family: var(--font-h);
     font-size: 1rem;
-    outline: none
+    outline: none;
 }
 
 
@@ -168,11 +167,11 @@ h2 {
     font-size: 1.5rem;
     font-family: var(--font-h);
     margin-bottom: 1rem;
-    color: #e4e4e7;
+    color: var(--text-primary);
 }
 
 .muted {
-    color: #a1a1aa;
+    color: var(--text-secondary);
     font-size: 0.9rem;
 }
 
@@ -182,7 +181,7 @@ h2 {
     padding: 2rem;
     border-radius: 16px;
     text-align: center; /* Todo centrado */
-    border: 1px solid #333;
+    border: 1px solid var(--border-subtle);
     margin-bottom: 2rem;
     display: flex;
     flex-direction: column;
@@ -192,8 +191,8 @@ h2 {
 .big-input-wrapper {
     display: inline-flex; /* Para que se ajuste al contenido */
     align-items: center;
-    background-color: #1a1d23;
-    border: 1px solid #3f3f46;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
     border-radius: 12px;
     padding: 1rem 2rem;
     margin: 1.5rem 0;
@@ -202,7 +201,7 @@ h2 {
 .big-input-wrapper input {
     background: transparent;
     border: none;
-    color: white;
+    color: var(--text-primary);
     font-size: 3rem; /* Texto gigante */
     font-weight: bold;
     width: 120px;
@@ -213,15 +212,15 @@ h2 {
 
 .big-input-wrapper span {
     font-size: 1rem;
-    color: #71717a;
+    color: var(--text-muted);
     font-weight: bold;
     margin-left: 10px;
 }
 
 /* 3. Botón principal (Glowing Blue) */
 .btn-primary {
-    background-color: #2563eb;
-    color: white;
+    background-color: var(--accent-primary);
+    color: var(--bg-base);
     border: none;
     padding: 12px 40px;
     font-size: 1rem;
@@ -229,11 +228,11 @@ h2 {
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 0 4px 15px rgba(37,99,235,0.3); /* Resplandor azul de sombra */
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-primary) 30%, transparent); /* Resplandor de sombra */
 }
 
 .btn-primary:hover {
-    background-color: #1d4ed8;
+    background-color: color-mix(in srgb, var(--accent-primary) 85%, black);
     transform: translateY(-2px); /* Se eleva un poco al pasar el mouse */
 }
 
@@ -252,7 +251,7 @@ h2 {
 .result-card {
     padding: 2rem;
     border-radius: 16px;
-    color: white;
+    color: var(--text-primary);
     position: relative; /* Para posicionar elementos si hace falta */
 }
 
@@ -262,7 +261,7 @@ h2 {
     right: 20px;
     background: rgba(255, 255, 255, 0.1);
     border: none;
-    color: white;
+    color: var(--text-primary);
     padding: 8px;
     border-radius: 8px;
     cursor: pointer;
@@ -282,17 +281,17 @@ h2 {
 }
 
 .btn-copy.copied {
-    background-color: #10b981;
-    color: white;
+    background-color: var(--status-success);
+    color: var(--text-primary);
 }
 
 /* Gradientes para las tarjetas */
 .blue-card {
-    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 30%, black) 0%, color-mix(in srgb, var(--accent-primary) 70%, black) 100%);
 }
 
 .green-card {
-    background: linear-gradient(135deg, #064e3b 0%, #10b981 100%);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--status-success) 35%, black) 0%, var(--status-success) 100%);
 }
 
 .big-number {
@@ -305,8 +304,8 @@ h2 {
 
 /*=== ESTILOS DE ALERTA ===*/
 .text-danger{
-    color:#ff4d4d !important; /* Rojo brillante de advertencia */
-    text-shadow: 0 0 10px rgba(255, 77, 77, 0.5); /* Pequeño resplandor rojo */
+    color: var(--status-danger) !important; /* Rojo brillante de advertencia */
+    text-shadow: 0 0 10px color-mix(in srgb, var(--status-danger) 50%, transparent); /* Pequeño resplandor rojo */
 }
 
 /* === RESPONSIVE DESIGN === */
@@ -317,7 +316,7 @@ h2 {
 
     .sidebar {
         border-right: none;
-        border-bottom: 1px solid #333;
+        border-bottom: 1px solid var(--border-subtle);
         padding: 1.5rem;
     }
 

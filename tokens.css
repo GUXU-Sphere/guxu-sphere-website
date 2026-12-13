@@ -1,0 +1,22 @@
+:root {
+  /* Superficies y bordes */
+  --bg-base: #06070b;
+  --bg-surface: #0d1017;
+  --bg-elevated: #151923;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Tipografía */
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Acentos de marca */
+  --accent-primary: #38bdf8;
+  --accent-secondary: #fbbf24;
+  --accent-tertiary: #fb7185;
+
+  /* Estados semánticos */
+  --status-success: #10b981;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+}
