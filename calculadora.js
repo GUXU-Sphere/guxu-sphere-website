@@ -19,19 +19,25 @@ async function authenticateCalculadora() {
     const { data, error } = await supabase
       .from("clients")
       .select(`
-        client_name,
+        id,
         client_services (
-          custom_url,
-          sort_order,
-          services_catalog ( slug, title, description, tag, default_url )
+          is_active,
+          services_catalog ( slug )
         )
       `)
       .maybeSingle();
 
-    if (error || !data || !data.client_services?.length) {
-      console.warn("Usuario sin acceso autorizado a servicios:", error);
-      await supabase.auth.signOut();
-      window.location.replace("portal.html?error=unauthorized");
+    const hasAccess = !error && Boolean(
+      data?.client_services?.some(
+        (item) => item.is_active === true && item.services_catalog?.slug === "lot-calculator"
+      )
+    );
+
+    if (!hasAccess) {
+      if (appContainer) {
+        appContainer.hidden = true;
+      }
+      window.location.replace("dashboard.html");
       return false;
     }
 
@@ -41,10 +47,10 @@ async function authenticateCalculadora() {
     return true;
   } catch (err) {
     console.error("Error al validar sesión en calculadora:", err);
-    try {
-      await supabase.auth.signOut();
-    } catch (_) {}
-    window.location.replace("portal.html?error=unauthorized");
+    if (appContainer) {
+      appContainer.hidden = true;
+    }
+    window.location.replace("dashboard.html");
     return false;
   }
 }
