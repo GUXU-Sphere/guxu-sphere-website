@@ -52,6 +52,13 @@ body#calculadora-app {
   text-decoration: none;
 }
 
+.brand-logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .brand-mark {
   width: 34px;
   height: 34px;
@@ -523,6 +530,7 @@ main {
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    gap: 0.75rem;
   }
 
   .accounts-grid {

@@ -277,6 +277,13 @@
     gap: 0.7rem;
   }
 
+  .brand-logo-img {
+    height: 32px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
   .brand-mark {
     width: 34px;
     height: 34px;
@@ -2220,6 +2227,10 @@
 }
 
 @media (max-width: 768px) {
+  .brand-logo-img {
+    height: 28px;
+  }
+
   .main-nav,
   .status-pill,
   .header-actions .btn-sm {
