@@ -1,4 +1,8 @@
 /* ==== RESET & GLOBAL ==== */
+[hidden] {
+    display: none !important;
+}
+
 *,
 *::before,
 *::after {
