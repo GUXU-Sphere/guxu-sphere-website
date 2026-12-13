@@ -23,39 +23,47 @@
 </head>
 <body id="calculadora-app" hidden>
   <aside class="sidebar">
-    <div class="brand">
-      <span class="logo-svg" aria-hidden="true">
-        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="32" height="32" rx="9" stroke="url(#brand-grad-calc)" stroke-width="1.75" />
-          <circle cx="18" cy="18" r="6.5" stroke="#F4F6FB" stroke-width="1.75" />
-          <circle cx="18" cy="18" r="2.2" fill="#22D3EE" />
-          <path d="M18 5.5V11.5M18 24.5V30.5M5.5 18H11.5M24.5 18H30.5" stroke="url(#brand-grad-calc)" stroke-width="1.5" stroke-linecap="round" />
-          <defs>
-            <linearGradient id="brand-grad-calc" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#22D3EE" />
-              <stop offset="0.52" stop-color="#EAB308" />
-              <stop offset="1" stop-color="#FB7185" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </span>
-      <h3>Fx Pro Calc</h3>
+    <div class="sidebar-header">
+      <div class="brand-header-row">
+        <a href="dashboard.html" class="brand" aria-label="GUXU Sphere - Portal">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="32" height="32" rx="9" stroke="url(#brand-grad-calc)" stroke-width="1.75" />
+              <circle cx="18" cy="18" r="6.5" stroke="#F4F6FB" stroke-width="1.75" />
+              <circle cx="18" cy="18" r="2.2" fill="#22D3EE" />
+              <path d="M18 5.5V11.5M18 24.5V30.5M5.5 18H11.5M24.5 18H30.5" stroke="url(#brand-grad-calc)" stroke-width="1.5" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="brand-grad-calc" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#22D3EE" />
+                  <stop offset="0.52" stop-color="#EAB308" />
+                  <stop offset="1" stop-color="#FB7185" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>GUXU</strong><span>SPHERE</span>
+          </span>
+        </a>
+        <span class="badge-engine">FX RISK ENGINE</span>
+      </div>
+      <a href="dashboard.html" class="brand-back-link">← Volver al Portal</a>
     </div>
-
-    <a href="dashboard.html" class="brand-back-link">← Volver al Portal</a>
 
     <div class="sidebar-section">
       <h4>CONFIGURACIÓN DE CUENTAS</h4>
-      <div class="input-group">
-        <label for="cap1">Capital de Cuenta 1 (USD)</label>
-        <div class="input-wrapper">
-          <span>$</span> <input id="cap1" type="number" value="50000" />
+      <div class="accounts-grid">
+        <div class="input-group">
+          <label for="cap1">Capital de Cuenta 1 (USD)</label>
+          <div class="input-wrapper">
+            <span>$</span> <input id="cap1" type="number" value="50000" />
+          </div>
         </div>
-      </div>
-      <div class="input-group">
-        <label for="cap2">Capital de Cuenta 2 (USD)</label>
-        <div class="input-wrapper">
-          <span>$</span> <input id="cap2" type="number" value="10000" />
+        <div class="input-group">
+          <label for="cap2">Capital de Cuenta 2 (USD)</label>
+          <div class="input-wrapper">
+            <span>$</span> <input id="cap2" type="number" value="10000" />
+          </div>
         </div>
       </div>
       <div class="porcentaje-riesgo">
@@ -68,11 +76,13 @@
   </aside>
 
   <main>
-    <header>
+    <header class="calc-main-header">
+      <span class="calc-eyebrow">MÓDULO DE GESTIÓN DE RIESGO // GBPUSD</span>
       <h1>Calculadora de Riesgo para GBPUSD</h1>
       <p>Gestión de riesgo para 2 cuentas en simultáneo</p>
     </header>
     <section class="execution-section">
+      <div class="pair-pill">PAR: GBPUSD · VALOR PIP ESTÁNDAR: $10</div>
       <h2>Parámetros de Ejecución</h2>
       <p class="muted">Ingresa el SL en pips</p>
       <div class="big-input-wrapper">
@@ -82,26 +92,42 @@
     </section>
     <section class="results-grid">
       <div class="result-card blue-card">
-        <span id="label-acc-1">Lotaje de Cuenta 1</span>
-        <button class="btn-copy" data-target="res-lot-1" title="Copiar lotaje">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-        </button>
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="account-badge">CUENTA PRINCIPAL</span>
+            <span id="label-acc-1" class="account-subtitle">Lotaje de Cuenta 1</span>
+          </div>
+          <button class="btn-copy" data-target="res-lot-1" title="Copiar lotaje" aria-label="Copiar lotaje Cuenta 1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
         <div id="res-lot-1" class="big-number">0.00</div>
-        <div id="res-amount-1"><span>$0.00 Risk</span></div>
+        <div class="card-footer">
+          <span class="risk-label">Riesgo monetario:</span>
+          <div id="res-amount-1" class="risk-value"><span>$0.00 Risk</span></div>
+        </div>
       </div>
       <div class="result-card green-card">
-        <span id="label-acc-2">Lotaje de Cuenta 2</span>
-        <button class="btn-copy" data-target="res-lot-2" title="Copiar lotaje">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-        </button>
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="account-badge">CUENTA SECUNDARIA</span>
+            <span id="label-acc-2" class="account-subtitle">Lotaje de Cuenta 2</span>
+          </div>
+          <button class="btn-copy" data-target="res-lot-2" title="Copiar lotaje" aria-label="Copiar lotaje Cuenta 2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
         <div id="res-lot-2" class="big-number">0.00</div>
-        <div id="res-amount-2"><span>$0.00 Risk</span></div>
+        <div class="card-footer">
+          <span class="risk-label">Riesgo monetario:</span>
+          <div id="res-amount-2" class="risk-value"><span>$0.00 Risk</span></div>
+        </div>
       </div>
     </section>
   </main>
