@@ -449,13 +449,14 @@
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, var(--text-primary) 0%, color-mix(in srgb, var(--text-primary) 85%, var(--accent-primary)) 100%);
+    background-color: var(--accent-primary);
     color: var(--bg-base);
-    box-shadow: 0 8px 28px color-mix(in srgb, var(--accent-primary) 14%, transparent);
+    box-shadow: 0 4px 18px color-mix(in srgb, var(--accent-primary) 35%, transparent);
   }
 
   .btn-primary:hover {
-    box-shadow: 0 10px 32px color-mix(in srgb, var(--accent-primary) 26%, transparent);
+    background-color: color-mix(in srgb, var(--accent-primary) 88%, white);
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--accent-primary) 45%, transparent);
   }
 
   .btn-secondary {

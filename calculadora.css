@@ -11,17 +11,13 @@
 }
 
 :root {
-    --color-bg: var(--bg-base);
-    --color-txt: var(--text-primary);
-    --color-sec1: var(--bg-surface);
-
     --font-h: "Space Grotesk", sans-serif;
     --font-p: "Plus Jakarta Sans", sans-serif;
 }
 
 html {
-    background-color: var(--color-bg);
-    color: var(--color-txt);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
     font-size: 18px;
 }
 
@@ -29,7 +25,7 @@ body {
     display: grid;
     grid-template-columns: 350px 1fr;
     min-height: 100vh;
-    background-color: var(--color-bg);
+    background-color: var(--bg-base);
 }
 
 main {
@@ -55,7 +51,7 @@ p {
 */
 
 .sidebar {
-    background-color: var(--color-sec1);
+    background-color: var(--bg-surface);
     padding: 2rem;
     border-right: 1px solid var(--border-subtle);
 }
@@ -90,7 +86,7 @@ p {
 
 .brand h3 {
     font-size: 1.1rem;
-    color: var(--color-txt);
+    color: var(--text-primary);
     margin: 0;
 }       
 
@@ -177,7 +173,7 @@ h2 {
 
 /* 2. Sección de Ejecución (Input Gigante) */
 .execution-section {
-    background-color: var(--color-sec1); /* Mismo fondo que el Sidebar */
+    background-color: var(--bg-surface); /* Mismo fondo que el Sidebar */
     padding: 2rem;
     border-radius: 16px;
     text-align: center; /* Todo centrado */
@@ -217,7 +213,7 @@ h2 {
     margin-left: 10px;
 }
 
-/* 3. Botón principal (Glowing Blue) */
+/* 3. Botón principal */
 .btn-primary {
     background-color: var(--accent-primary);
     color: var(--bg-base);
@@ -228,7 +224,7 @@ h2 {
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-primary) 30%, transparent); /* Resplandor de sombra */
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-primary) 35%, transparent); /* Resplandor de sombra */
 }
 
 .btn-primary:hover {
@@ -259,7 +255,7 @@ h2 {
     position: absolute;
     top: 20px;
     right: 20px;
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
     border: none;
     color: var(--text-primary);
     padding: 8px;
@@ -272,7 +268,7 @@ h2 {
 }
 
 .btn-copy:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: color-mix(in srgb, var(--text-primary) 30%, transparent);
     transform: scale(1.1);
 }
 
@@ -287,7 +283,7 @@ h2 {
 
 /* Gradientes para las tarjetas */
 .blue-card {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 30%, black) 0%, color-mix(in srgb, var(--accent-primary) 70%, black) 100%);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-secondary) 30%, black) 0%, color-mix(in srgb, var(--accent-secondary) 70%, black) 100%);
 }
 
 .green-card {
