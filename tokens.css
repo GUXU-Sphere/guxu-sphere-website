@@ -1,22 +1,28 @@
+
+
+/* ==========================================================================
+   GUXU SPHERE — TOKENS DE COLOR (OBSIDIAN EMBER)
+   Única fuente de verdad
+   ========================================================================== */
 :root {
-  /* Superficies y bordes */
-  --bg-base: #06070b;
-  --bg-surface: #0d1017;
-  --bg-elevated: #151923;
+  /* 1. Superficies y Bordes */
+  --bg-base: #07080c;
+  --bg-surface: #0f1118;
+  --bg-elevated: #171a24;
   --border-subtle: rgba(255, 255, 255, 0.08);
 
-  /* Tipografía */
-  --text-primary: #f4f4f5;
+  /* 2. Jerarquía Tipográfica */
+  --text-primary: #f4f4f6;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
 
-  /* Acentos de marca */
-  --accent-primary: #38bdf8;
-  --accent-secondary: #fbbf24;
-  --accent-tertiary: #fb7185;
+  /* 3. Acentos de Marca */
+  --accent-primary: #f97316;
+  --accent-secondary: #38bdf8;
+  --accent-tertiary: #fbbf24;
 
-  /* Estados semánticos */
+  /* 4. Estados Semánticos */
   --status-success: #10b981;
-  --status-warning: #f59e0b;
-  --status-danger: #ef4444;
+  --status-warning: #eab308;
+  --status-danger: #f43f5e;
 }
