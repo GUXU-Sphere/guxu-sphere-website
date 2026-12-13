@@ -1,327 +1,287 @@
-/* ==== RESET & GLOBAL ==== */
+/* ==== MAQUETACIÓN ESPACIAL Y VISTA ESPECÍFICA DE FX PRO CALC ==== */
 [hidden] {
-    display: none !important;
+  display: none !important;
 }
 
-*,
-*::before,
-*::after {
-    margin: 0px;
-    padding: 0px;
+body#calculadora-app {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  min-height: 100vh;
+  background-color: var(--bg-base);
 }
-
-:root {
-    --font-h: "Space Grotesk", sans-serif;
-    --font-p: "Plus Jakarta Sans", sans-serif;
-}
-
-html {
-    background-color: var(--bg-base);
-    color: var(--text-primary);
-    font-size: 18px;
-}
-
-body {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    min-height: 100vh;
-    background-color: var(--bg-base);
-}
-
-main {
-    padding: 3rem;
-}
-
-/* ==== GENERAL TAGS ==== */
-
-p {
-    font-family: var(--font-p);
-}
-
-/* ==== GENERAL SELECTORS ==== */
-
-.heading-lg {font-size: 2.6rem; font-family: var(--font-h);}
-.heading-md {font-size: 2.4rem; font-family: var(--font-h);}
-.heading-sm {font-size: 2.2rem; font-family: var(--font-h);}
-
-/* 
-.section-lg {height: 900px;}
-.section-md {height: 700px;}
-.section-sm {height: 500px;}
-*/
 
 .sidebar {
-    background-color: var(--bg-surface);
-    padding: 2rem;
-    border-right: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  padding: 2rem;
+  border-right: 1px solid var(--border-subtle);
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 1.5rem;
-}
-
-.brand-back-link {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.82rem;
-    font-family: var(--font-p);
-    color: var(--text-secondary);
-    text-decoration: none;
-    margin-bottom: 2rem;
-    transition: color 0.2s ease;
-}
-
-.brand-back-link:hover {
-    color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 1.5rem;
 }
 
 .logo-svg {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
 }
 
 .brand h3 {
-    font-size: 1.1rem;
-    color: var(--text-primary);
-    margin: 0;
-}       
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin: 0;
+}
 
-.input-group, .porcentaje-riesgo {
-    margin-bottom: 1.5rem;
+.brand-back-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  margin-bottom: 2rem;
+  transition: color 0.2s ease;
+}
+
+.brand-back-link:hover {
+  color: var(--accent-primary);
+}
+
+.sidebar-section h4 {
+  font-size: 0.78rem;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.input-group,
+.porcentaje-riesgo {
+  margin-bottom: 1.5rem;
 }
 
 label {
-    display: block;
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
-    color: var(--text-secondary);
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
 }
 
 .input-wrapper {
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 10px 15px;
-    display: flex;
-    align-items: center;
-    transition: border-color 0.2s;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 8px);
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input-wrapper:focus-within {
-    border-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 14%, transparent);
 }
 
 .input-wrapper span {
-    color: var(--text-muted);
-    font-weight: bold;
-    margin-right: 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.porcentaje-riesgo .input-wrapper span {
+  margin-right: 0;
+  margin-left: 10px;
 }
 
 .input-wrapper input {
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    width: 100%;
-    font-family: var(--font-h);
-    font-size: 1rem;
-    outline: none;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  width: 100%;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 1rem;
+  outline: none;
 }
 
-
 /* Quitar flechas de los inputs numéricos */
-
-/* Para Chrome, Safari, Edge, Opera */
-input[type=number]::-webkit-outer-spin-button,
-input[type=number]::-webkit-inner-spin-button {
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-/* Para Firefox */
-input[type=number] {
+input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/* === MAIN CONTENT STYLES === */
+/* === MAIN CONTENT === */
+main {
+  padding: 3rem;
+}
 
-/* 1. Tipografías y Encabezados del Main */
 header {
-    margin-bottom: 3rem; /* Separamos el título del resto del contenido */
+  margin-bottom: 3rem;
 }
 
-h1 {
-    font-size: 2rem;
-    font-family: var(--font-h);
-    margin-bottom: 0.5rem;
+header h1 {
+  font-size: clamp(1.8rem, 2.5vw, 2.2rem);
+  margin-bottom: 0.5rem;
 }
 
-h2 {
-    font-size: 1.5rem;
-    font-family: var(--font-h);
-    margin-bottom: 1rem;
-    color: var(--text-primary);
+header p {
+  color: var(--text-secondary);
+}
+
+/* Sección de Ejecución */
+.execution-section {
+  background-color: var(--bg-surface);
+  padding: 2.25rem;
+  border-radius: var(--radius-lg, 20px);
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.execution-section h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.5rem;
 }
 
 .muted {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-}
-
-/* 2. Sección de Ejecución (Input Gigante) */
-.execution-section {
-    background-color: var(--bg-surface); /* Mismo fondo que el Sidebar */
-    padding: 2rem;
-    border-radius: 16px;
-    text-align: center; /* Todo centrado */
-    border: 1px solid var(--border-subtle);
-    margin-bottom: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
 }
 
 .big-input-wrapper {
-    display: inline-flex; /* Para que se ajuste al contenido */
-    align-items: center;
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 1rem 2rem;
-    margin: 1.5rem 0;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 14px);
+  padding: 1rem 2rem;
+  margin: 1.5rem 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.big-input-wrapper:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 14%, transparent);
 }
 
 .big-input-wrapper input {
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    font-size: 3rem; /* Texto gigante */
-    font-weight: bold;
-    width: 120px;
-    text-align: right; /* Número alineado a la derecha */
-    outline: none;
-    font-family: var(--font-h);
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 3rem;
+  font-weight: 700;
+  width: 120px;
+  text-align: right;
+  outline: none;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
 }
 
 .big-input-wrapper span {
-    font-size: 1rem;
-    color: var(--text-muted);
-    font-weight: bold;
-    margin-left: 10px;
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-left: 10px;
 }
 
-/* 3. Botón principal */
-.btn-primary {
-    background-color: var(--accent-primary);
-    color: var(--bg-base);
-    border: none;
-    padding: 12px 40px;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-primary) 35%, transparent); /* Resplandor de sombra */
-}
-
-.btn-primary:hover {
-    background-color: color-mix(in srgb, var(--accent-primary) 85%, black);
-    transform: translateY(-2px); /* Se eleva un poco al pasar el mouse */
-}
-
-.btn-primary:active {
-    transform: translateY(0); /* Vuelve a bajar al hacer click */
-}
-
-/* 4. Grid de Resultados (Tarjetas) */
+/* Grid de Resultados (Tarjetas Bicuenta) */
 .results-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
-    gap: 2rem;
-    margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
 }
 
 .result-card {
-    padding: 2rem;
-    border-radius: 16px;
-    color: var(--text-primary);
-    position: relative; /* Para posicionar elementos si hace falta */
+  padding: 2rem;
+  border-radius: var(--radius-lg, 20px);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  position: relative;
 }
 
 .btn-copy {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
-    border: none;
-    color: var(--text-primary);
-    padding: 8px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 8px;
+  border-radius: var(--radius-sm, 8px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-copy:hover {
-    background: color-mix(in srgb, var(--text-primary) 30%, transparent);
-    transform: scale(1.1);
+  background: color-mix(in srgb, var(--text-primary) 20%, transparent);
+  border-color: var(--border-strong, rgba(255, 255, 255, 0.16));
+  transform: scale(1.08);
 }
 
 .btn-copy:active {
-    transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .btn-copy.copied {
-    background-color: var(--status-success);
-    color: var(--text-primary);
+  background-color: var(--status-success);
+  color: var(--bg-base);
+  border-color: var(--status-success);
 }
 
 /* Gradientes para las tarjetas */
 .blue-card {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-secondary) 30%, black) 0%, color-mix(in srgb, var(--accent-secondary) 70%, black) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-secondary) 30%, black) 0%, color-mix(in srgb, var(--accent-secondary) 70%, black) 100%);
 }
 
 .green-card {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--status-success) 35%, black) 0%, var(--status-success) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--status-success) 35%, black) 0%, var(--status-success) 100%);
 }
 
 .big-number {
-    font-size: 3.5rem;
-    font-weight: 800;
-    font-family: var(--font-h);
-    margin: 1rem 0;
-    line-height: 1;
+  font-size: 3.5rem;
+  font-weight: 800;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  margin: 1rem 0;
+  line-height: 1;
 }
 
-/*=== ESTILOS DE ALERTA ===*/
-.text-danger{
-    color: var(--status-danger) !important; /* Rojo brillante de advertencia */
-    text-shadow: 0 0 10px color-mix(in srgb, var(--status-danger) 50%, transparent); /* Pequeño resplandor rojo */
+/* Estilos de alerta */
+.text-danger {
+  color: var(--status-danger) !important;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--status-danger) 50%, transparent);
 }
 
 /* === RESPONSIVE DESIGN === */
 @media (max-width: 768px) {
-    body {
-        grid-template-columns: 1fr;
-    }
+  body#calculadora-app {
+    grid-template-columns: 1fr;
+  }
 
-    .sidebar {
-        border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
-        padding: 1.5rem;
-    }
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 1.5rem;
+  }
 
-    main {
-        padding: 1.5rem;
-    }
+  main {
+    padding: 1.5rem;
+  }
 
-    .results-grid {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-    }
+  .results-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
 }
